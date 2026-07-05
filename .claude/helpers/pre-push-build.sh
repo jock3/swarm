@@ -24,16 +24,4 @@ for app_dir in "$REPO_ROOT"/apps/*/; do
   fi
 done
 
-# ── V3 packages ──────────────────────────────────────────────────────────────
-for pkg_dir in "$REPO_ROOT"/v3/@claude-flow/*/; do
-  pkg="$pkg_dir/package.json"
-  [ -f "$pkg" ] || continue
-  pkg_name="$(basename "$pkg_dir")"
-
-  if node -e "require('$pkg').scripts['build']" 2>/dev/null; then
-    echo "  [pre-push] build: $pkg_name"
-    (cd "$pkg_dir" && npm run build --if-present 2>&1 | tail -5)
-  fi
-done
-
 echo "[pre-push] all checks passed."

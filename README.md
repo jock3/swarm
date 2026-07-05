@@ -18,6 +18,10 @@ The bootstrap script:
 2. Symlinks each skill into `.claude/skills/`
 3. Optionally copies `.claude/settings.template.json` → `.claude/settings.json`
 
+> **Windows note:** `ln -s` in Git Bash silently copies instead of linking unless
+> Developer Mode is enabled (or you run with `MSYS=winsymlinks:nativestrict`).
+> Copied skills won't pick up submodule updates — re-run bootstrap after pulling.
+
 ## Skills
 
 | Skill | Trigger when... |
@@ -27,6 +31,10 @@ The bootstrap script:
 | `board-ui-patterns` | Building kanban boards, status columns, drag-and-drop |
 | `nextjs-supabase` | Integrating Next.js App Router with Supabase |
 | `design-research` | Documenting design decisions, running competitor analysis |
+
+This repo stays deliberately small: a skill is added only after it has proven
+useful in a real project, and every skill here is loaded into every consumer
+session — so each addition must earn its context cost.
 
 ## Structure
 
